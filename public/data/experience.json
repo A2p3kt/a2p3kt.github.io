@@ -6,11 +6,11 @@
     "endDate": "",
     "title": "AI Automation Engineer",
     "institution": "Purdie Analytics — Rochester NY, USA (Remote)",
-    "summary": "Building AI-powered automations and virtual agents to streamline business operations.",
+    "summary": "Building API-driven workflow automations and managing the Linux cloud infrastructure hosting them.",
     "highlights": [
-      "Build and maintain automation workflows with self-hosted n8n",
-      "Provision, secure, and maintain the Oracle Cloud Linux VM running the workflows",
-      "Develop virtual AI agents with ElevenLabs and integrate LLMs into business processes"
+      "Design and maintain event-driven API and LLM workflows using self-hosted n8n",
+      "Provision, harden, and maintain the Oracle Cloud Linux VM hosting automation services (SSH, firewall rules, updates, backups)",
+      "Integrate webhooks and conversational voice agents with ElevenLabs and external business APIs"
     ],
     "skills": ["n8n", "Oracle Cloud", "Linux administration", "ElevenLabs", "LLM integration"]
   },
@@ -21,26 +21,12 @@
     "endDate": "2026-04",
     "title": "Software Development Intern",
     "institution": "FIA Academics — Rochester NY, USA (Remote)",
-    "summary": "Developed Django backend services and a financial aid comparison tool using government APIs.",
+    "summary": "Developed Django backend services and a financial aid data pipeline powered by US government APIs.",
     "highlights": [
-      "Built backend services with Django and organized data across the system",
-      "Connected government APIs to a financial aid comparison tool",
-      "Handled complex data mapping and real-time financial aid calculations"
+      "Built Django backend services and relational models to organize institutional and student aid data",
+      "Ingested and mapped US Department of Education API datasets into a financial aid comparison tool",
+      "Implemented real-time financial aid calculation logic and collaborated through Git reviews in Agile sprints"
     ],
-    "skills": ["Django", "API integration", "Data mapping", "Real-time calculations"]
-  },
-  {
-    "period": "Jan 2022 - Dec 2024",
-    "datetime": "2022-01",
-    "startDate": "2022-01",
-    "endDate": "2024-12",
-    "title": "Foundational Software Development",
-    "institution": "Self-Directed Learning",
-    "summary": "Built a foundation in software development through hands-on projects and iteration.",
-    "highlights": [
-      "Practiced Python and web development through hands-on projects",
-      "Explored databases and software engineering fundamentals"
-    ],
-    "skills": ["Python", "Web development", "Databases", "Software engineering"]
+    "skills": ["Django", "Python", "Data mapping", "API integration", "Git"]
   }
 ]

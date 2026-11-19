@@ -8,14 +8,14 @@
 		"institution": "Haaga-Helia University of Applied Sciences, Helsinki, Finland",
 		"description": "Majoring in Cloud Services and ICT Infrastructure. On track to graduate in 2.5 years through accelerated credit completion.",
 		"coursework": [
+			"Cloud Services (AWS)",
+			"Backend Development with Spring Boot",
+			"Linux Server Administration",
 			"Information Security",
 			"Application Hacking",
-			"Linux Server Administration",
-			"Windows Server Administration",
 			"Introduction to Networks (Cisco)",
-			"Cloud Services (AWS)",
 			"Frontend Development with React",
-			"Backend Development with Spring Boot"
+			"Windows Server Administration"
 		]
 	}
 ]

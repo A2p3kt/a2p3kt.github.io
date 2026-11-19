@@ -1,38 +1,50 @@
 [
-	{
-		"title": "CS50x: Introduction to Computer Science",
-		"issuer": "Harvard University via edX",
-		"description": "A broad introduction to computer science fundamentals, from computational thinking and algorithms to web and software development through project-based learning.",
-		"skillsLearned": [
-			"Algorithm design and problem solving",
-			"C, Python, SQL, JavaScript, HTML, and CSS",
-			"Data structures and memory concepts",
-			"Software testing and debugging"
-		],
-		"credentialUrl": "https://cs50.harvard.edu/certificates/4b257d26-8e7e-4896-936e-400f33762bd4.png?size=letter"
-	},
-	{
-		"title": "CS50P: Introduction to Programming with Python",
-		"issuer": "Harvard University via edX",
-		"description": "A Python-focused course covering core programming concepts and practical software construction with strong emphasis on clean code and testing.",
-		"skillsLearned": [
-			"Python syntax and control flow",
-			"Functions, exceptions, and file I/O",
-			"Unit testing with pytest",
-			"Object-oriented programming basics"
-		],
-		"credentialUrl": "https://cs50.harvard.edu/certificates/b903c652-9144-48df-930e-bb8c6cfcd100.png?size=letter"
-	},
-	{
-		"title": "CS50AI: Introduction to Artificial Intelligence with Python",
-		"issuer": "Harvard University via edX",
-		"description": "An applied introduction to AI methods using Python, including search, optimization, probabilistic reasoning, machine learning, and neural networks.",
-		"skillsLearned": [
-			"State-space search and optimization",
-			"Knowledge representation and logic",
-			"Machine learning fundamentals",
-			"Neural networks and model evaluation"
-		],
-		"credentialUrl": "https://cs50.harvard.edu/certificates/0e06717a-5ef8-4dca-a23c-9a1be4689949.png?size=letter"
-	}
+  {
+    "title": "CCNA: Introduction to Networks",
+    "issuer": "Cisco Networking Academy (via Haaga-Helia UAS)",
+    "issued": "Sep 2026",
+    "credentialId": "cec5b4d3-a90a-4522-ad4b-450be0d9c48e",
+    "description": "A 70-hour foundational networking program covering network architectures, IP addressing, routing and switching fundamentals, and core network security principles.",
+    "skillsLearned": [
+      "IPv4/IPv6 addressing and IP subnetting",
+      "Network fundamentals, switching, and Ethernet",
+      "IP connectivity and core IP services",
+      "Network security fundamentals"
+    ],
+    "credentials": [
+      {
+        "label": "Preview Certificate (PDF)",
+        "url": "/data/certificates/CCNA-_Introduction_to_Networks_certificate_toluwaayo909-gmail-com_cec5b4d3-a90a-4522-ad4b-450be0d9c48e.pdf",
+        "type": "pdf",
+        "downloadName": "Toluwalase_Ayoola_CCNA_Introduction_to_Networks.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Harvard CS50 Suite (CS50x · CS50P · CS50AI)",
+    "issuer": "Harvard University via edX",
+    "description": "Foundational computer science, Python programming, and applied AI coursework built through hands-on problem sets and projects.",
+    "skillsLearned": [
+      "CS50x: Algorithms, data structures, memory concepts, C, Python, SQL, and web fundamentals",
+      "CS50P: Python OOP, file I/O, exception handling, and unit testing with pytest",
+      "CS50AI: State-space search, optimization, probabilistic reasoning, and neural network basics"
+    ],
+    "credentials": [
+      {
+        "label": "CS50x",
+        "url": "https://cs50.harvard.edu/certificates/4b257d26-8e7e-4896-936e-400f33762bd4.png?size=letter",
+        "type": "image"
+      },
+      {
+        "label": "CS50P",
+        "url": "https://cs50.harvard.edu/certificates/b903c652-9144-48df-930e-bb8c6cfcd100.png?size=letter",
+        "type": "image"
+      },
+      {
+        "label": "CS50AI",
+        "url": "https://cs50.harvard.edu/certificates/0e06717a-5ef8-4dca-a23c-9a1be4689949.png?size=letter",
+        "type": "image"
+      }
+    ]
+  }
 ]
