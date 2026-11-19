@@ -6,8 +6,6 @@ It showcases my projects, skills, experience, and education.
 
 ## Tech
 
-- HTML
-- CSS
-- JavaScript
+- React
 
 View at [toluwalase.dev](https://toluwalase.dev)
