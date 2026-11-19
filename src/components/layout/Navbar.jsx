@@ -3,7 +3,7 @@ import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { ThemeSwitcher } from '../ui/ThemeSwitcher';
 import './Navbar.css';
 
-export function Navbar() {
+export function Navbar({ onOpenResume }) {
   const isScrolled = useScrollSpy(40);
 
   return (
@@ -26,6 +26,16 @@ export function Navbar() {
         >
           Projects
         </NavLink>
+
+        <button
+          type="button"
+          className="nav-resume-btn"
+          onClick={onOpenResume}
+          aria-label="Preview and download resume"
+        >
+          <i className="fa-regular fa-file-lines" aria-hidden="true"></i>
+          <span>Resume</span>
+        </button>
 
         <ThemeSwitcher />
       </div>
