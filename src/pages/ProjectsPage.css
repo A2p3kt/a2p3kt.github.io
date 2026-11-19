@@ -18,10 +18,71 @@
 
 .projects-page > .subtitle {
   font-family: var(--body-font);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--text-base);
   color: var(--text-secondary);
+  margin-bottom: var(--space-5);
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-bottom: var(--space-7);
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--body-font);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: border-color var(--duration-fast) var(--ease),
+              background-color var(--duration-fast) var(--ease),
+              color var(--duration-fast) var(--ease),
+              transform var(--duration-fast) var(--ease);
+}
+
+.filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.filter-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.filter-count {
+  font-size: var(--text-xs);
+  opacity: 0.8;
+}
+
+[data-theme="brutalism"] .filter-pill {
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.projects-group {
+  margin-bottom: var(--space-6);
+}
+
+.projects-group-title {
+  font-family: var(--heading-font);
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
 }
 
 .projects-cta {
@@ -42,14 +103,24 @@
   font-size: var(--text-base);
 }
 
-.projects-cta a {
+.projects-cta a,
+.projects-cta-resume-btn {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
 }
 
-.projects-cta a:hover {
+.projects-cta-resume-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.projects-cta a:hover,
+.projects-cta-resume-btn:hover {
   color: var(--accent-hover);
 }
 
