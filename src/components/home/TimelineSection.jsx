@@ -104,18 +104,18 @@ export function TimelineSection() {
   };
 
   return (
-    <section id="timeline" ref={sectionRef} aria-label="Education and Experience timeline">
-      <div className="timeline-group">
-        <h2 className="timeline-group-label">Education</h2>
-        <div className="timeline-container" id="education-list">
-          {renderGroup(education)}
-        </div>
-      </div>
-
+    <section id="timeline" ref={sectionRef} aria-label="Experience and Education timeline">
       <div className="timeline-group">
         <h2 className="timeline-group-label">Experience</h2>
         <div className="timeline-container" id="experience-list">
           {renderGroup(experience)}
+        </div>
+      </div>
+
+      <div className="timeline-group">
+        <h2 className="timeline-group-label">Education</h2>
+        <div className="timeline-container" id="education-list">
+          {renderGroup(education)}
         </div>
       </div>
     </section>

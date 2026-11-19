@@ -1,0 +1,89 @@
+/* ========================================
+   HOME PAGE CTA STYLES
+   ======================================== */
+
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--card-shadow);
+}
+
+.home-cta-copy {
+  max-width: 600px;
+}
+
+.home-cta h2 {
+  font-family: var(--heading-font);
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.home-cta p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.home-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-primary);
+  font-family: var(--body-font);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease),
+              background-color var(--duration-fast) var(--ease),
+              color var(--duration-fast) var(--ease),
+              transform var(--duration-fast) var(--ease);
+}
+
+.home-cta-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.home-cta-btn--primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.home-cta-btn--primary:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+[data-theme="brutalism"] .home-cta-btn {
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #000;
+}
+
+@media (max-width: 640px) {
+  .home-cta {
+    padding: var(--space-5);
+  }
+}

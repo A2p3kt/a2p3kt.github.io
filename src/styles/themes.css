@@ -165,7 +165,7 @@
   --card-shadow: inset 0 1px 0 var(--effect-paper), 0 12px 32px color-mix(in oklch, var(--accent) 12%, transparent);
   --card-shadow-hover: inset 0 1px 0 var(--effect-paper), 0 20px 40px color-mix(in oklch, var(--accent) 22%, transparent);
 }
-[data-theme="glass"] :is(.skill-card, .project-card, .timeline-card, .quote-box, .modal-panel, .hero-social-link, .theme-switcher-btn, .theme-dropdown) {
+[data-theme="glass"] :is(.skill-card, .project-card, .timeline-card, .quote-box, .modal-panel, .resume-modal-panel, .cert-modal-panel, .hero-social-link, .theme-switcher-btn, .theme-dropdown, .pipeline-strip, .home-cta, .nav-resume-btn, .filter-pill) {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   box-shadow: var(--card-shadow);
@@ -202,14 +202,14 @@
   padding-bottom: var(--space-3);
 }
 [data-theme="cyberpunk"] h2::before { content: '// '; color: var(--cyberpunk-pink); }
-[data-theme="cyberpunk"] :is(.skill-card, .project-card, .timeline-card, .quote-box) {
+[data-theme="cyberpunk"] :is(.skill-card, .project-card, .timeline-card, .quote-box, .home-cta) {
   border-left: 3px solid var(--accent);
   border-top-color: var(--cyberpunk-pink);
   border-radius: 0;
   background: linear-gradient(110deg, var(--accent-glow), transparent 34%), var(--surface);
   box-shadow: 4px 4px 0 var(--cyberpunk-pink-glow);
 }
-[data-theme="cyberpunk"] :is(.hero-photo-wrap, .hero-social-link, .theme-switcher-btn) {
+[data-theme="cyberpunk"] :is(.hero-photo-wrap, .hero-social-link, .theme-switcher-btn, .nav-resume-btn, .filter-pill) {
   border-radius: 0;
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
 }
@@ -222,7 +222,7 @@
 [data-theme="retro"] body {
   background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, color-mix(in oklch, var(--border) 20%, transparent) 31px, color-mix(in oklch, var(--border) 20%, transparent) 32px);
 }
-[data-theme="retro"] :is(.skill-card, .timeline-card, .project-card) {
+[data-theme="retro"] :is(.skill-card, .timeline-card, .project-card, .home-cta) {
   border-style: dashed;
   box-shadow: 3px 3px 0 var(--surface-alt);
 }
@@ -234,7 +234,7 @@
   --card-shadow-hover: 8px 8px 0 var(--effect-ink);
 }
 [data-theme="brutalism"] :is(h1, h2, h3) { font-weight: 800; }
-[data-theme="brutalism"] :is(.skill-card, .project-card, .timeline-card, .quote-box) { box-shadow: var(--card-shadow); }
+[data-theme="brutalism"] :is(.skill-card, .project-card, .timeline-card, .quote-box, .home-cta, .pipeline-strip, .resume-modal-panel, .cert-modal-panel) { box-shadow: var(--card-shadow); }
 [data-theme="brutalism"] :is(.skill-card, .project-card, .timeline-card):hover { transform: translate(-2px, -2px); box-shadow: var(--card-shadow-hover); }
 [data-theme="brutalism"] nav#site-nav { background: var(--bg); border-bottom: 3px solid var(--border); }
 

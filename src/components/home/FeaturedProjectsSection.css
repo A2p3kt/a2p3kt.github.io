@@ -1,0 +1,46 @@
+/* ========================================
+   FEATURED PROJECTS SECTION STYLES
+   ======================================== */
+
+.featured-projects {
+  margin-bottom: var(--space-9);
+  scroll-margin-top: 84px;
+}
+
+.featured-projects-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.featured-projects-header h2 {
+  font-family: var(--heading-font);
+  font-size: var(--text-2xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.featured-projects-subtitle {
+  font-family: var(--body-font);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 620px;
+}
+
+.featured-projects-all {
+  font-family: var(--body-font);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.featured-projects-all:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

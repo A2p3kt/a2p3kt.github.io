@@ -2,6 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
 
+const PIPELINE_STEPS = [
+  { step: '01', label: 'Data In (ETL)' },
+  { step: '02', label: 'Backend Services' },
+  { step: '03', label: 'Cloud & Security' },
+];
+
 export function Hero() {
   const fullText = "Hey 👋🏾, I'm Toluwalase Ayoola";
   const [typedText, setTypedText] = useState('');
@@ -42,6 +48,12 @@ export function Hero() {
     return () => clearTimeout(timerId);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (photoTimerRef.current) clearTimeout(photoTimerRef.current);
+    };
+  }, []);
+
   const handlePhotoTap = () => {
     if (photoTimerRef.current) clearTimeout(photoTimerRef.current);
     setIsPhotoActive(true);
@@ -58,14 +70,27 @@ export function Hero() {
             {typedText}
           </span>
         </h1>
-        <p className="hero-sub">Curious about technology and how it all connects.</p>
+
+        <p className="hero-role">Backend &amp; Data Engineer | Cloud &amp; Security-Minded</p>
+
         <p className="hero-sub">
-          From securing systems and managing infrastructure to automating workflows and building software — I enjoy the challenge of making technology work reliably for the people who depend on it.
+          I build the pipelines that move data, the backend services that process it, and the cloud infrastructure that keeps it running securely. Working with Python (Django, FastAPI) and Java (Spring Boot), I focus on reliable APIs, automated ETL workflows on AWS, and security-first systems.
         </p>
 
+        <a href="#pillars" className="pipeline-strip" aria-label="Jump to core engineering pillars">
+          {PIPELINE_STEPS.map((item, idx) => (
+            <span key={item.step} className="pipeline-strip-item">
+              <span className="pipeline-step-num mono">{item.step}</span>
+              <span className="pipeline-step-label">{item.label}</span>
+              {idx < PIPELINE_STEPS.length - 1 && (
+                <span className="pipeline-arrow" aria-hidden="true">→</span>
+              )}
+            </span>
+          ))}
+        </a>
+
         <div className="hero-links">
-          <p className="hero-connect-label">Connect with me</p>
-          <div className="hero-social-row" aria-label="Social links">
+          <div className="hero-social-row" aria-label="Social and contact links">
             <a
               href="https://github.com/A2p3kt"
               target="_blank"
@@ -86,11 +111,24 @@ export function Hero() {
               <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
               <span>LinkedIn</span>
             </a>
+            <a
+              href="mailto:hello@toluwalase.dev"
+              className="hero-social-link"
+              aria-label="Email Toluwalase"
+            >
+              <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>hello@toluwalase.dev</span>
+            </a>
           </div>
 
-          <Link to="/projects" className="hero-projects-link">
-            Check out what I've been building →
-          </Link>
+          <div className="hero-cta-row">
+            <a href="#featured-projects" className="hero-projects-link">
+              See selected projects ↓
+            </a>
+            <Link to="/projects" className="hero-secondary-link">
+              All projects →
+            </Link>
+          </div>
         </div>
       </div>
 

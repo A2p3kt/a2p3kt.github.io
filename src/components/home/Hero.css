@@ -3,13 +3,13 @@
    ======================================== */
 
 .hero {
-  padding-top: var(--space-9);
+  padding-top: var(--space-8);
   max-width: 100%;
   display: flex;
   justify-content: space-between;
   gap: var(--space-7);
   align-items: center;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-9);
 }
 
 .hero-copy {
@@ -21,7 +21,7 @@
   font-size: var(--text-4xl);
   color: var(--text-primary);
   line-height: 1.1;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-3);
 }
 
 .hero h1 .block {
@@ -53,27 +53,86 @@
   }
 }
 
+.hero-role {
+  font-family: var(--mono-font);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-4);
+}
+
 .hero-sub {
   font-family: var(--body-font);
-  font-weight: 300;
-  font-size: var(--text-lg);
+  font-weight: 400;
+  font-size: var(--text-base);
   color: var(--text-secondary);
-  margin-bottom: var(--space-4);
-  line-height: 1.6;
+  margin-bottom: var(--space-5);
+  line-height: 1.65;
+}
+
+.pipeline-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: border-color var(--duration-base) var(--ease),
+              transform var(--duration-fast) var(--ease),
+              box-shadow var(--duration-fast) var(--ease);
+}
+
+.pipeline-strip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+[data-theme="brutalism"] .pipeline-strip {
+  border-radius: 0;
+}
+
+.pipeline-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pipeline-step-num {
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+[data-theme="brutalism"] .pipeline-step-num {
+  border-radius: 0;
+}
+
+.pipeline-step-label {
+  font-family: var(--body-font);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pipeline-arrow {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  margin-left: var(--space-1);
 }
 
 .hero-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-}
-
-.hero-connect-label {
-  font-family: var(--body-font);
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
+  gap: var(--space-4);
 }
 
 .hero-social-row {
@@ -112,13 +171,20 @@
   box-shadow: var(--card-shadow-hover);
 }
 
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
 .hero-projects-link {
   font-family: var(--body-font);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-sm);
   color: var(--accent);
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   transition: color var(--duration-base) var(--ease);
   display: inline-flex;
   align-items: center;
@@ -127,6 +193,20 @@
 
 .hero-projects-link:hover {
   color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-secondary-link {
+  font-family: var(--body-font);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease);
+}
+
+.hero-secondary-link:hover {
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -221,12 +301,13 @@
   transform: translate(-50%, -50%);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .hero {
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
     flex-direction: column-reverse;
     gap: var(--space-5);
     align-items: flex-start;
+    margin-bottom: var(--space-8);
   }
 
   .hero h1 {
@@ -235,7 +316,6 @@
 
   .hero-links {
     width: 100%;
-    gap: var(--space-3);
   }
 
   .hero-photo-wrap {
