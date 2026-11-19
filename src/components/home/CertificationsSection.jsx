@@ -1,9 +1,15 @@
+import { useState, useCallback } from 'react';
 import { useJsonData } from '../../hooks/useJsonData';
 import { Highlights } from './Highlights';
+import { CertificateModal } from '../ui/CertificateModal';
 import './CertificationsSection.css';
 
 export function CertificationsSection() {
   const { data: certifications, loading } = useJsonData('certifications.json');
+  const [preview, setPreview] = useState(null);
+
+  const isSingleCard = Array.isArray(certifications) && certifications.length === 1;
+  const handleClosePreview = useCallback(() => setPreview(null), []);
 
   return (
     <section className="certifications" aria-labelledby="certifications-title">
@@ -11,7 +17,7 @@ export function CertificationsSection() {
 
       {loading && (
         <div className="certs-loading">
-          <i className="fa-solid fa-circle-notch fa-spin"></i>
+          <i className="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
           <span>Loading certifications...</span>
         </div>
       )}
@@ -24,32 +30,65 @@ export function CertificationsSection() {
       )}
 
       {Array.isArray(certifications) && certifications.length > 0 && (
-        <div className="certifications-list" id="certifications-list">
-          {certifications.map((cert, index) => (
-            <article key={cert.credentialId || cert.title || index} className="skill-card cert-card">
-              <h3>{cert.title}</h3>
-              {cert.issuer && <p className="cert-issuer">{cert.issuer}</p>}
-              {cert.description && <p className="cert-description">{cert.description}</p>}
+        <div
+          className={`certifications-list${isSingleCard ? ' certifications-list--single' : ''}`}
+          id="certifications-list"
+        >
+          {certifications.map((cert, index) => {
+            const issuerLine = [cert.issuer, cert.issued].filter(Boolean).join(' · ');
 
-              <Highlights items={cert.skillsLearned} label="Skills Learned" />
+            return (
+              <article key={cert.credentialId || cert.title || index} className="skill-card cert-card">
+                <h3>{cert.title}</h3>
+                {issuerLine && <p className="cert-issuer">{issuerLine}</p>}
+                {cert.description && <p className="cert-description">{cert.description}</p>}
 
-              {cert.credentialId && (
-                <p className="cert-id mono">Credential ID: {cert.credentialId}</p>
-              )}
+                <Highlights items={cert.skillsLearned} label="Core Focus" details />
 
-              {cert.credentialUrl && (
-                <a
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-link"
-                >
-                  View Credential <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              )}
-            </article>
-          ))}
+                {cert.credentialId && (
+                  <p className="cert-id mono">Credential ID: {cert.credentialId}</p>
+                )}
+
+                {Array.isArray(cert.credentials) && cert.credentials.length > 0 ? (
+                  <div className="cert-links-row">
+                    {cert.credentials.map((cred, credIdx) => (
+                      <button
+                        key={cred.url || cred.label || credIdx}
+                        type="button"
+                        className="cert-preview-btn"
+                        onClick={() => setPreview({ cert, index: credIdx })}
+                      >
+                        <i className="fa-regular fa-eye" aria-hidden="true"></i>
+                        <span>{cred.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  cert.credentialUrl && (
+                    <div className="cert-links-row">
+                      <button
+                        type="button"
+                        className="cert-preview-btn"
+                        onClick={() => setPreview({ cert, index: 0 })}
+                      >
+                        <i className="fa-regular fa-eye" aria-hidden="true"></i>
+                        <span>Preview Certificate</span>
+                      </button>
+                    </div>
+                  )
+                )}
+              </article>
+            );
+          })}
         </div>
+      )}
+
+      {preview && (
+        <CertificateModal
+          cert={preview.cert}
+          initialIndex={preview.index}
+          onClose={handleClosePreview}
+        />
       )}
     </section>
   );
