@@ -1,0 +1,31 @@
+/* ========================================
+   CLOSING NOTE
+   ======================================== */
+
+.closing-note {
+  max-width: 640px;
+  margin: 0 auto var(--space-9);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.closing-note blockquote {
+  margin: 0;
+}
+
+.closing-note p {
+  font-family: var(--heading-font);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.closing-note footer {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.closing-note-aside {
+  font-style: italic;
+}

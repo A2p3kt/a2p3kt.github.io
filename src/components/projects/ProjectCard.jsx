@@ -20,7 +20,7 @@ export function ProjectCard({ project, onSelect }) {
 
   return (
     <article
-      className="project-card"
+      className={`project-card${project.flagship ? ' project-card--flagship' : ''}`}
       role="button"
       tabIndex={0}
       onClick={handleCardClick}
@@ -30,13 +30,26 @@ export function ProjectCard({ project, onSelect }) {
       {project.pillarLabel && (
         <div className="project-card-top">
           <span className="project-pillar-badge mono">{project.pillarLabel}</span>
-          {project.live && (
+          {project.status ? (
+            <span className="project-status-pill mono">{project.status}</span>
+          ) : project.live && (
             <span className="project-live-pill mono" aria-hidden="true">
               <span className="project-live-dot"></span>
               Live
             </span>
           )}
         </div>
+      )}
+
+      {project.flagship && Array.isArray(project.screenshots) && project.screenshots[0] && (
+        <img
+          className="project-card-preview"
+          src={project.screenshots[0].src}
+          alt={project.screenshots[0].caption}
+          loading="lazy"
+          width="1440"
+          height="900"
+        />
       )}
 
       <h3 className="project-title">{project.title}</h3>

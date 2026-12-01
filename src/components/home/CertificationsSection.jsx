@@ -38,16 +38,12 @@ export function CertificationsSection() {
             const issuerLine = [cert.issuer, cert.issued].filter(Boolean).join(' · ');
 
             return (
-              <article key={cert.credentialId || cert.title || index} className="skill-card cert-card">
+              <article key={cert.credentialId || cert.title || index} className="cert-card">
                 <h3>{cert.title}</h3>
                 {issuerLine && <p className="cert-issuer">{issuerLine}</p>}
                 {cert.description && <p className="cert-description">{cert.description}</p>}
 
                 <Highlights items={cert.skillsLearned} label="Core Focus" details />
-
-                {cert.credentialId && (
-                  <p className="cert-id mono">Credential ID: {cert.credentialId}</p>
-                )}
 
                 {Array.isArray(cert.credentials) && cert.credentials.length > 0 ? (
                   <div className="cert-links-row">
@@ -62,6 +58,11 @@ export function CertificationsSection() {
                         <span>{cred.label}</span>
                       </button>
                     ))}
+                    {cert.credentialId && (
+                      <span className="cert-id mono" title={cert.credentialId}>
+                        ID {cert.credentialId.slice(0, 8)}
+                      </span>
+                    )}
                   </div>
                 ) : (
                   cert.credentialUrl && (

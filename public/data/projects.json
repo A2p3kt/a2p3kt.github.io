@@ -1,78 +1,129 @@
 [
   {
+    "id": "jobapp",
+    "featured": true,
+    "flagship": true,
+    "pillars": [
+      "data",
+      "backend",
+      "cloud-security"
+    ],
+    "pillarLabel": "Main project",
+    "title": "JobApp — Job Matching & Application Platform",
+    "tagline": "The Spring Boot platform I’m building now: it pulls in job listings every hour, scores them 0–100 against a candidate profile, and drafts tailored CVs and cover letters.",
+    "impact": "Working and deployed, still growing. 131 tests run before every deploy.",
+    "stack": [
+      "Java 21",
+      "Spring Boot",
+      "Spring Security",
+      "PostgreSQL",
+      "Flyway",
+      "Docker",
+      "GitHub Actions",
+      "CSC Rahti",
+      "Gemini API"
+    ],
+    "problem": "Job hunting across several portals means filtering the same listings over and over, guessing which keywords matter, and rewriting a CV for every application.",
+    "solution": "One structured master profile drives everything. An hourly scheduled job pulls listings from JobTech (Nordics), Remotive and Arbeitnow, skips duplicates by external ID, strips HTML and tags skills with word-boundary matching. A transparent two-tier engine scores each posting 0–100 (40 points for stated preferences, 60 for profile evidence, a 0.6× penalty across industries) and shows the reasons as badges. From any match, Gemini drafts a tailored CV and cover letter that the user edits and exports as A4 PDFs.",
+    "architecture": "Layered Spring Boot app (domain, service, web) serving Thymeleaf pages and a session-authenticated REST API under /api/v1. Spring Security handles form login, CSRF and per-user ownership checks; passwords use bcrypt, and older PBKDF2 hashes are re-hashed on next sign-in. Flyway owns the PostgreSQL schema and Spring Session JDBC keeps users signed in across redeploys. A per-user daily quota limits AI generation. A multi-stage Docker build ships the app; GitHub Actions runs the full test suite (unit, slice, security integration and PostgreSQL migration tests) and only then triggers the CSC Rahti deploy.",
+    "github": "https://github.com/A2p3kt/job-app",
+    "live": "https://job-app-git-backend-prog.2.rahtiapp.fi/signup",
+    "liveLabel": "Try it live",
+    "status": "In progress",
+    "roadmap": [
+      "Treat skill synonyms as the same skill (Postgres = PostgreSQL)",
+      "Show users which skills they match and which they’re missing",
+      "Semantic matching with embeddings, blended with the current score",
+      "Application tracking"
+    ],
+    "screenshots": [
+      {
+        "src": "/media/projects/jobapp-jobs.webp",
+        "caption": "Job board: each listing scored 0–100, with the reasons shown as badges"
+      },
+      {
+        "src": "/media/projects/jobapp-kit-editor.webp",
+        "caption": "Application kit editor: tailored CV and cover letter, exportable as PDF"
+      },
+      {
+        "src": "/media/projects/jobapp-dashboard.webp",
+        "caption": "Dashboard with saved applications and match scores (demo account)"
+      }
+    ]
+  },
+  {
     "id": "helsinki-event-aggregator",
     "featured": true,
-    "pillars": ["data", "cloud-security"],
-    "pillarLabel": "Data & Serverless AWS",
+    "pillars": [
+      "data",
+      "cloud-security"
+    ],
+    "pillarLabel": "Data Pipeline · AWS",
     "title": "Helsinki Event Aggregator",
-    "tagline": "Serverless producer-consumer ETL pipeline gathering and indexing city-wide event data.",
-    "impact": "Cut event fetch latency from 60s+ to <5s via concurrent Lambda ingestion",
+    "tagline": "Serverless ETL pipeline that collects events from three Helsinki sources into DynamoDB and serves them to a live map explorer.",
+    "impact": "Cut event load time from 60s+ to under 5s by moving fetching into a scheduled background pipeline",
     "stack": [
       "Python",
+      "asyncio / aiohttp",
       "AWS Lambda",
       "DynamoDB",
+      "EventBridge",
       "API Gateway",
       "GitHub Actions"
     ],
-    "problem": "Helsinki's event listings are split across multiple public sources. Fetching and parsing each endpoint sequentially on demand caused requests to take over a minute to load.",
-    "solution": "Built an asynchronous ETL pipeline in Python that ingests and normalizes event sources concurrently in the background, serving pre-indexed data through a fast filtered API.",
-    "architecture": "Uses a producer-consumer pattern on AWS: an ingestion Lambda fetches sources concurrently, normalizes records into DynamoDB with a Global Secondary Index (GSI) and automatic TTL cleanup, while a second Lambda serves queries behind API Gateway. Deployed via GitHub Actions CI/CD.",
-    "github": "https://github.com/A2p3kt/helsinki-event-aggregator",
+    "problem": "Helsinki's events are spread across MyHelsinki, Luma and the city's LinkedEvents API. Fetching and parsing each source on every page load took over a minute.",
+    "solution": "Split the work into a producer and a consumer. A scheduled producer Lambda fetches all three sources concurrently, normalizes them into one schema and stores them in DynamoDB. A consumer Lambda serves pre-indexed upcoming events to the map UI. A second problem appeared later: returning every event at once made the page slow and the function started timing out. I traced it to the unbounded response and switched to cursor pagination, 50 events per page, with a \"load more\" control.",
+    "architecture": "EventBridge triggers the producer weekly. It runs asyncio.gather with a shared semaphore (10 concurrent requests), resolves nested LinkedEvents lookups once, and batch-writes to DynamoDB in groups of 25, with a TTL attribute so past events expire on their own. The consumer queries a status/date GSI behind API Gateway and returns an opaque next_token, keeping each response well under Lambda's 6 MiB limit. GitHub Actions packages and deploys both functions on every push to main.",
+    "highlights": [
+      "Producer/consumer split: slow I/O happens off the request path",
+      "DynamoDB GSI for date queries, TTL for automatic cleanup",
+      "Cursor pagination fixed slow loads and response-size limits"
+    ],
+    "github": "https://github.com/A2p3kt/event-aggregator",
     "live": "/events",
     "liveLabel": "Open Live Explorer"
   },
   {
-    "id": "social-network-django",
-    "featured": true,
-    "pillars": ["backend"],
-    "pillarLabel": "Backend & APIs",
-    "title": "Dynamic Social Network",
-    "tagline": "Relational Django application with asynchronous endpoints for posts, likes, edits, and follows.",
-    "impact": "Async Django endpoints for reload-free posts, likes, edits, and follows",
-    "stack": [
-      "Django",
-      "Python",
-      "SQLite",
-      "JavaScript",
-      "Bootstrap"
-    ],
-    "problem": "Traditional server-rendered apps reload the entire page on every small action like liking or editing a post, slowing down interactions and repeating full queries.",
-    "solution": "Designed relational user, post, and follower models in Django paired with lightweight JSON endpoints so client updates happen asynchronously without full-page refreshes.",
-    "architecture": "Django handles authentication, pagination, authorization checks on edits, and relational persistence in SQLite, while vanilla JavaScript updates the DOM against Django REST-style endpoints. Styled responsively with Bootstrap.",
-    "github": "https://github.com/A2p3kt/social-network",
-    "live": "https://a2p3kt.pythonanywhere.com/",
-    "liveLabel": "Live Demo"
-  },
-  {
     "id": "secure-file-api",
     "featured": true,
-    "pillars": ["backend", "cloud-security"],
-    "pillarLabel": "Backend × Security",
-    "title": "Secure File Submission API",
-    "tagline": "Containerized FastAPI gateway enforcing schema validation and malware scanning on uploads.",
-    "impact": "Automated VirusTotal malware scanning + strict Pydantic validation before delivery",
-    "stack": [
-      "FastAPI",
-      "Docker",
-      "VirusTotal SDK",
-      "Pydantic",
-      "Resend"
+    "pillars": [
+      "backend",
+      "cloud-security"
     ],
-    "problem": "Public file upload endpoints expose servers and recipients to malicious payloads and malformed requests when uploads are accepted or forwarded without inspection.",
-    "solution": "Built a backend gateway that validates incoming metadata with Pydantic, scans every uploaded file through the VirusTotal API, and delivers notifications via Resend only when files pass verification.",
-    "architecture": "Packaged as a Dockerized FastAPI microservice with OpenAPI/Swagger documentation. File validation and VirusTotal malware checks gate email dispatch in the request pipeline for predictable, reproducible deployments.",
+    "pillarLabel": "Backend API · Client Work",
+    "title": "Secure File Submission API",
+    "tagline": "FastAPI service behind a construction company's quote form: every attachment is validated and malware-scanned before it reaches anyone's inbox.",
+    "impact": "Built for a real client form; malicious files are redacted before delivery, and the user gets an instant response",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "VirusTotal API",
+      "Resend",
+      "Docker",
+      "asyncio"
+    ],
+    "problem": "A public quote-request form accepted file uploads and forwarded them by email. Without inspection, anyone could send malware straight to the company's staff.",
+    "solution": "A backend gateway checks each upload's MIME type, extension, size (10 MB) and count (3 files), then scans every file with VirusTotal in a background task. Clean files are emailed to the manager through Resend; flagged files are redacted and marked in the message.",
+    "architecture": "Dockerized FastAPI service with API-key authentication (x-api-key), CORS limited to the frontend, and auto-generated OpenAPI docs. Scanning and email delivery run as background tasks, so the request returns immediately while the slow work continues.",
+    "highlights": [
+      "Validation at the edge, scanning before delivery",
+      "Background tasks keep the form fast",
+      "Deployed for a real client website"
+    ],
     "github": "https://github.com/A2p3kt/fastapi-vt-mail",
     "live": "https://fastapi-vt-mail-production.up.railway.app/docs",
     "liveLabel": "API Docs"
   },
   {
     "id": "security-hacking-labs",
-    "featured": true,
-    "pillars": ["cloud-security"],
-    "pillarLabel": "Security Mindset",
+    "featured": false,
+    "pillars": [
+      "cloud-security"
+    ],
+    "pillarLabel": "Coursework · Security",
     "title": "Information Security & Application Hacking Labs",
-    "tagline": "Hands-on defensive security audits and offensive OWASP Top 10 web exploitation labs on Linux.",
-    "impact": "Documented threat modeling, vulnerability assessments, and remediation write-ups",
+    "tagline": "University lab tracks in defensive security auditing and offensive OWASP Top 10 web exploitation, with written findings.",
+    "impact": "Threat models, vulnerability assessments and remediation write-ups",
     "stack": [
       "Linux (Ubuntu)",
       "OWASP Top 10",
@@ -80,54 +131,87 @@
       "Penetration Testing",
       "Vulnerability Analysis"
     ],
-    "problem": "Securing backend services and cloud infrastructure requires knowing both how defensive controls are audited and how common web vulnerabilities are exploited in practice.",
-    "solution": "Completed paired university lab tracks covering risk assessment, access-control auditing, and controlled offensive web exploitation—documenting findings alongside concrete remediations.",
-    "architecture": "Executed on Ubuntu Linux using standard security testing and network inspection tools across two repositories: defensive threat modeling & risk analysis labs, and offensive OWASP Top 10 exploitation write-ups.",
+    "problem": "Building secure backends means knowing how controls are audited and how common web vulnerabilities are exploited in practice.",
+    "solution": "Completed two lab tracks: risk assessment and access-control auditing on the defensive side, and controlled exploitation of OWASP Top 10 vulnerabilities on the offensive side, each documented with a concrete fix.",
+    "architecture": "Run on Ubuntu Linux with standard security testing and network inspection tools. Reports live in two repositories: defensive threat modeling and risk analysis, and offensive OWASP Top 10 write-ups.",
     "github": null,
     "repos": [
-      { "label": "InfoSec Labs", "url": "https://github.com/A2p3kt/information-security" },
-      { "label": "App Hacking Labs", "url": "https://github.com/A2p3kt/application-hacking" }
+      {
+        "label": "InfoSec Labs",
+        "url": "https://github.com/A2p3kt/information-security"
+      },
+      {
+        "label": "App Hacking Labs",
+        "url": "https://github.com/A2p3kt/application-hacking"
+      }
     ],
     "live": null
   },
   {
-    "id": "imdb-cli-app",
+    "id": "bookstore-backend",
     "featured": false,
-    "pillars": ["data", "backend"],
-    "pillarLabel": "Data & CLI",
-    "title": "IMDb CLI Manager",
-    "tagline": "Python command-line tool for managing movies, ratings, and reviews on MongoDB Atlas.",
-    "impact": "Cloud NoSQL CRUD + cascading review cleanup on MongoDB Atlas",
-    "stack": [
-      "Python",
-      "MongoDB Atlas",
-      "PyMongo",
-      "python-dotenv"
+    "pillars": [
+      "backend"
     ],
-    "problem": "Maintaining movies alongside user reviews in a document database easily leaves orphaned review documents and stale rating averages if deletions aren't coordinated.",
-    "solution": "Built a Python CLI connected to MongoDB Atlas to create, query, and update movie entries, compute average ratings, and clean up linked documents on removal.",
-    "architecture": "Uses PyMongo with environment-based credential loading via python-dotenv. Implements application-level integrity checks so deleting a movie cascades cleanly to its associated review records.",
-    "github": "https://github.com/A2p3kt/pymongo-imdb-cli",
+    "pillarLabel": "Backend · Spring Boot",
+    "title": "Bookstore Backend",
+    "tagline": "Spring Boot web app and REST API for managing books and categories, with role-based access.",
+    "impact": "Spring Security roles, JPA relations and tested repositories and web layer",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Spring Data JPA",
+      "Spring Data REST",
+      "Spring Security",
+      "Thymeleaf"
+    ],
+    "problem": "A small catalog app needs a proper relational model, an API other clients can use, and rules about who can change data.",
+    "solution": "Modeled books and categories as related JPA entities, exposed them through Spring Data REST, and added sign-up and login with role-based permissions on edit and delete.",
+    "architecture": "Spring MVC with Thymeleaf views and Spring Data REST endpoints over JPA repositories (H2 for development, MySQL driver for deployment). Repository and web-layer tests cover the main flows.",
+    "github": "https://github.com/A2p3kt/bookstore-backend",
     "live": null
+  },
+  {
+    "id": "social-network-django",
+    "featured": false,
+    "pillars": [
+      "backend"
+    ],
+    "pillarLabel": "Backend · Django",
+    "title": "Dynamic Social Network",
+    "tagline": "Django social app with posts, follows, likes and inline edits, updated without page reloads.",
+    "impact": "Server-side ownership checks and JSON endpoints for reload-free interactions",
+    "stack": [
+      "Django",
+      "Python",
+      "SQLite",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "problem": "Server-rendered apps reload the whole page for small actions like liking or editing a post.",
+    "solution": "Designed relational user, post and follower models in Django with lightweight JSON endpoints, so the browser updates in place.",
+    "architecture": "Django handles authentication, pagination, edit authorization and persistence in SQLite; vanilla JavaScript updates the DOM against the JSON endpoints.",
+    "github": "https://github.com/A2p3kt/social_network",
+    "live": "https://a2p3kt.pythonanywhere.com/",
+    "liveLabel": "Live Demo"
   },
   {
     "id": "el-camino-la-rabida-explorer",
     "featured": false,
     "pillars": [],
-    "pillarLabel": "Web Mapping",
+    "pillarLabel": "Client Work · Web Mapping",
     "title": "El Camino: La Rábida Explorer",
-    "tagline": "Interactive web map visualizing an elevated marshland walkway and surrounding landmarks.",
-    "impact": "Interactive route and view-cone map deployed on Cloudflare",
+    "tagline": "Interactive map presenting a planned elevated walkway through the La Rábida marshes, built for an architecture team.",
+    "impact": "Route and view-cone map deployed on Cloudflare",
     "stack": [
       "JavaScript",
       "HTML",
       "CSS",
-      "Web Mapping",
       "Cloudflare Pages"
     ],
-    "problem": "An architecture team designing an elevated wooden walkway for the ecologically sensitive La Rábida marshes needed an interactive way to present route geometry and sightlines.",
-    "solution": "Built a custom browser map rendering the planned walkway onto map tiles with clickable view cones and historical context for surrounding landmarks.",
-    "architecture": "Client-side JavaScript calculates and renders directional view cones directly on live map tiles. Static assets are built and served globally via Cloudflare Pages and Workers.",
+    "problem": "An architecture team designing an elevated wooden walkway through an ecologically sensitive marsh needed a way to show the route and what visitors would see from it.",
+    "solution": "A browser map that draws the planned walkway on map tiles, with clickable view cones showing the sightlines and notes on the landmarks around it.",
+    "architecture": "Client-side JavaScript computes and renders directional view cones on live map tiles. Static assets are served globally through Cloudflare.",
     "github": "https://github.com/A2p3kt/el_camino",
     "live": "https://el-camino.toluwaayo909.workers.dev",
     "liveLabel": "Live Demo"

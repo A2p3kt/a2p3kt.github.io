@@ -1,5 +1,5 @@
 /* ========================================
-   SKILLS / CORE PILLARS SECTION STYLES
+   SKILLS SECTION (CV-style rows)
    ======================================== */
 
 .skills {
@@ -8,7 +8,7 @@
 }
 
 .skills-header {
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
 }
 
 .skills h2 {
@@ -20,128 +20,39 @@
 
 .skills-subtitle {
   color: var(--text-secondary);
-  font-size: var(--text-xs);
-  letter-spacing: 0.02em;
 }
 
-.skills-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.skill-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  border-radius: var(--card-radius);
-  padding: var(--space-5);
-  box-shadow: var(--card-shadow);
-  transition: transform var(--duration-base) var(--ease),
-              border-color var(--duration-base) var(--ease),
-              box-shadow var(--duration-base) var(--ease);
-}
-
-.skill-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: var(--card-shadow-hover);
-}
-
-.skill-step-badge {
-  align-self: flex-start;
-  font-size: var(--text-xs);
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 2px 10px;
-  margin-bottom: var(--space-3);
-}
-
-[data-theme="brutalism"] .skill-step-badge {
-  border-radius: 0;
-  border: 1.5px solid #000;
-}
-
-.skill-card h3 {
-  font-family: var(--heading-font);
-  font-size: var(--text-lg);
-  color: var(--text-primary);
-  margin-bottom: var(--space-2);
-  line-height: 1.25;
-}
-
-.skill-card .skill-summary {
+.skills-error {
   color: var(--text-secondary);
-  font-size: var(--text-sm);
-  margin-bottom: var(--space-3);
-  line-height: 1.5;
 }
 
-.skill-proof {
-  margin-top: auto;
-  padding-top: var(--space-3);
+.skills-table {
+  margin: 0;
   border-top: 1px solid var(--border);
 }
 
-.skill-proof-label {
-  display: block;
-  font-size: var(--text-xs);
+.skills-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-row dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skills-row dd {
+  margin: 0;
   color: var(--text-secondary);
-  margin-bottom: var(--space-2);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  line-height: 1.55;
 }
 
-.skill-proof-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.skill-proof-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--body-font);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 10px;
-  cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease),
-              background-color var(--duration-fast) var(--ease),
-              color var(--duration-fast) var(--ease);
-}
-
-.skill-proof-pill:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-[data-theme="brutalism"] .skill-proof-pill {
-  border-radius: 0;
-  border: 1.5px solid #000;
-}
-
-.skills-loading,
-.skills-error {
-  padding: var(--space-6);
-  text-align: center;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-@media (max-width: 900px) {
-  .skills-list {
+@media (max-width: 640px) {
+  .skills-row {
     grid-template-columns: 1fr;
+    gap: var(--space-1);
   }
 }

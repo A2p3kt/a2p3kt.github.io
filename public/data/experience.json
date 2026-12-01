@@ -4,15 +4,21 @@
     "datetime": "2026-06",
     "startDate": "2026-06",
     "endDate": "",
-    "title": "AI Automation Engineer",
+    "title": "Cloud & Automation Engineer (Part-time)",
     "institution": "Purdie Analytics — Rochester NY, USA (Remote)",
-    "summary": "Building API-driven workflow automations and managing the Linux cloud infrastructure hosting them.",
+    "summary": "Running the company’s automation server and building agentic workflows on it.",
     "highlights": [
-      "Design and maintain event-driven API and LLM workflows using self-hosted n8n",
-      "Provision, harden, and maintain the Oracle Cloud Linux VM hosting automation services (SSH, firewall rules, updates, backups)",
-      "Integrate webhooks and conversational voice agents with ElevenLabs and external business APIs"
+      "Run self-hosted n8n as a Docker container on an Oracle Cloud Linux VM that I provision, secure and maintain (SSH, firewall rules, updates, backups)",
+      "Build agentic automation workflows where LLM agents call tools, webhooks and external business APIs",
+      "Integrate conversational voice agents built with ElevenLabs into those workflows"
     ],
-    "skills": ["n8n", "Oracle Cloud", "Linux administration", "ElevenLabs", "LLM integration"]
+    "skills": [
+      "Oracle Cloud",
+      "Docker",
+      "Linux administration",
+      "n8n",
+      "AI agents"
+    ]
   },
   {
     "period": "Sept 2025 - Apr 2026",
@@ -27,6 +33,12 @@
       "Ingested and mapped US Department of Education API datasets into a financial aid comparison tool",
       "Implemented real-time financial aid calculation logic and collaborated through Git reviews in Agile sprints"
     ],
-    "skills": ["Django", "Python", "Data mapping", "API integration", "Git"]
+    "skills": [
+      "Django",
+      "Python",
+      "Data mapping",
+      "API integration",
+      "Git"
+    ]
   }
 ]

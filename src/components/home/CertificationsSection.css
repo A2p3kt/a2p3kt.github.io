@@ -27,14 +27,34 @@
 .cert-card {
   display: flex;
   flex-direction: column;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--card-radius);
+  padding: var(--space-5);
+  box-shadow: var(--card-shadow);
+  height: 100%;
+}
+
+.cert-card h3 {
+  font-family: var(--heading-font);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin-bottom: var(--space-1);
 }
 
 .cert-issuer,
-.cert-description,
-.cert-id {
+.cert-description {
   font-size: var(--text-sm);
   color: var(--text-secondary);
   margin-bottom: var(--space-2);
+}
+
+.cert-id {
+  margin-left: auto;
+  align-self: center;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
 }
 
 .cert-description {
@@ -74,6 +94,11 @@
   border-color: var(--accent);
   background: var(--accent-soft);
   transform: translateY(-1px);
+}
+
+[data-theme="brutalism"] .cert-card {
+  border-radius: 0;
+  border: 2px solid #000;
 }
 
 [data-theme="brutalism"] .cert-preview-btn {

@@ -7,9 +7,9 @@ import './ProjectsPage.css';
 
 const PILLAR_FILTERS = [
   { id: 'all', label: 'All' },
-  { id: 'data', label: 'Data & ETL' },
-  { id: 'backend', label: 'Backend & APIs' },
-  { id: 'cloud-security', label: 'Cloud & Security' },
+  { id: 'data', label: 'Data layer' },
+  { id: 'backend', label: 'Services & APIs' },
+  { id: 'cloud-security', label: 'Cloud & deploy' },
 ];
 
 const VALID_FILTERS = new Set(PILLAR_FILTERS.map((f) => f.id));
@@ -113,7 +113,7 @@ export function ProjectsPage() {
     <main className="projects-page">
       <h1>Projects</h1>
       <p className="subtitle">
-        Ordered along the stack—from serverless data pipelines to backend APIs and security.
+        Backend and cloud projects, newest work first. Filter by layer to see the work behind each part of the stack.
       </p>
 
       <div className="project-filters" role="group" aria-label="Filter projects by engineering pillar">

@@ -90,6 +90,9 @@ export function ProjectModal({ project, onClose }) {
           {project.pillarLabel && (
             <span className="modal-pillar-badge mono">{project.pillarLabel}</span>
           )}
+          {project.status && (
+            <span className="project-status-pill mono">{project.status}</span>
+          )}
 
           {Array.isArray(project.stack) && project.stack.length > 0 && (
             <div className="modal-stack">
@@ -106,14 +109,38 @@ export function ProjectModal({ project, onClose }) {
           </h2>
           <p className="modal-tagline">{project.tagline}</p>
 
+          {Array.isArray(project.screenshots) && project.screenshots.length > 0 && (
+            <div className="modal-gallery">
+              {project.screenshots.map((shot) => (
+                <figure key={shot.src} className="modal-shot">
+                  <a href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${shot.caption}`}>
+                    <img src={shot.src} alt={shot.caption} loading="lazy" width="1440" height="900" />
+                  </a>
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
           {project.impact && (
             <div className="modal-impact">
-              <span className="modal-impact-label mono">Outcome</span>
+              <span className="modal-impact-label mono">{project.status ? 'Where it stands' : 'Outcome'}</span>
               <p>{project.impact}</p>
             </div>
           )}
 
           <div className="modal-sections">
+            {Array.isArray(project.highlights) && project.highlights.length > 0 && (
+              <div className="modal-section">
+                <h3>Worth a look</h3>
+                <ul>
+                  {project.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {project.problem && (
               <div className="modal-section">
                 <h3>Problem</h3>
@@ -132,6 +159,17 @@ export function ProjectModal({ project, onClose }) {
               <div className="modal-section">
                 <h3>Architecture</h3>
                 <p>{project.architecture}</p>
+              </div>
+            )}
+
+            {Array.isArray(project.roadmap) && project.roadmap.length > 0 && (
+              <div className="modal-section">
+                <h3>Next on the roadmap</h3>
+                <ul>
+                  {project.roadmap.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>

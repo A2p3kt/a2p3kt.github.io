@@ -4,20 +4,22 @@ Helsinki, Finland · [hello@toluwalase.dev](mailto:hello@toluwalase.dev) · [Git
 
 ## Summary
 
-Business Information Technology student at Haaga-Helia UAS (graduating Jul 2027) seeking Backend, Data Engineering, or Cloud internships. I build automated ETL pipelines on AWS, backend APIs in Python (Django, FastAPI) and Java (Spring Boot), and manage hardened Linux cloud infrastructure.
+Business IT student at Haaga-Helia UAS in Helsinki (graduating Dec 2027), majoring in ICT Infrastructure and Cloud Services with a minor focus in software development. I build services in Java and Python and deploy them on AWS, Oracle Cloud and Linux. Alongside my studies, I work part-time as a cloud & automation engineer, running an n8n server on Oracle Cloud and building agentic AI workflows.
 
-## Technical Skills
+## Skills
 
-- **Data Engineering & Databases:** AWS Lambda, DynamoDB (GSI, TTL), API Gateway, ETL pipelines, Data mapping, SQL, PostgreSQL, SQLite, MongoDB Atlas, n8n webhooks
-- **Backend Engineering & APIs:** Python, Java, Django, FastAPI, Spring Boot, Pydantic, REST APIs, OpenAPI/Swagger, pytest, JavaScript (ES6+), React, LLM & ElevenLabs APIs
-- **Cloud, Linux & Security:** AWS (Lambda, EC2, S3, IAM), Oracle Cloud (OCI), Docker, GitHub Actions CI/CD, Linux (CLI, SSH/SFTP, systemd, cron, firewalls), TCP/IP, DNS, SSL/TLS, OWASP Top 10, VirusTotal API
+- **Programming Languages:** Java, Python, SQL, JavaScript, TypeScript
+- **Frameworks & Libraries:** Spring Boot, FastAPI, Django, React
+- **Cloud & Databases:** AWS (Lambda, DynamoDB, EC2, S3, IAM), Oracle Cloud (OCI), CSC Rahti, PostgreSQL, MongoDB
+- **Automation & AI:** n8n, agentic workflows (LLM agents with tools), Gemini API, ElevenLabs, webhooks
+- **DevOps & Tools:** Docker, GitHub Actions, Linux (Ubuntu), Git, GitHub
 
 ## Experience
 
-### AI Automation Engineer — Purdie Analytics (Remote) · Jun 2026 – Present
-- Build and maintain event-driven API and LLM workflows using self-hosted n8n.
-- Provision, harden, and maintain the Oracle Cloud Linux VM hosting automation services (SSH, firewalls, updates, backups).
-- Integrate conversational voice agents with ElevenLabs, webhooks, and external business APIs.
+### Cloud & Automation Engineer (Part-time) — Purdie Analytics (Remote) · Jun 2026 – Present
+- Run self-hosted n8n as a Docker container on an Oracle Cloud Linux VM that I provision, secure and maintain (SSH, firewalls, updates, backups).
+- Build agentic automation workflows where LLM agents call tools, webhooks and external business APIs.
+- Integrate conversational voice agents built with ElevenLabs into those workflows.
 
 ### Software Development Intern — FIA Academics (Remote) · Sep 2025 – Apr 2026
 - Built Django backend services and relational models organizing institutional and student aid records.
@@ -26,22 +28,19 @@ Business Information Technology student at Haaga-Helia UAS (graduating Jul 2027)
 
 ## Selected Projects
 
-### [Helsinki Event Aggregator](https://github.com/A2p3kt/helsinki-event-aggregator) · *Python, AWS Lambda, DynamoDB, API Gateway, GitHub Actions*
-- Serverless producer-consumer ETL pipeline ingesting city event sources concurrently (cut retrieval from 60s+ to <5s), backed by DynamoDB GSI + TTL cleanup and CI/CD ([Live Explorer](https://a2p3kt.github.io/events)).
+### [JobApp](https://github.com/A2p3kt/job-app) (in progress) · *Java, Spring Boot, PostgreSQL, Docker*
+- Job matching platform that collects listings from three job APIs every hour, scores them against a user's profile, and drafts tailored CVs. Tests run automatically before each deploy ([live](https://job-app-git-backend-prog.2.rahtiapp.fi/signup)).
 
-### [Dynamic Social Network](https://github.com/A2p3kt/social-network) · *Django, Python, SQLite, JavaScript, Bootstrap*
-- Relational Django app for posts, follows, likes, and inline edits with server-side ownership checks and reload-free async JS endpoints ([Live Demo](https://a2p3kt.pythonanywhere.com/)).
+### [Helsinki Event Aggregator](https://github.com/A2p3kt/event-aggregator) · *Python, AWS Lambda, DynamoDB*
+- Serverless pipeline that gathers Helsinki events from three sources into one database. Moving the fetching into a background job cut page load from over 60s to under 5s ([live](https://toluwalase.dev/events)).
 
-### [Secure File Submission API](https://github.com/A2p3kt/fastapi-vt-mail) · *FastAPI, Docker, VirusTotal SDK, Pydantic, Resend*
-- Containerized FastAPI gateway enforcing strict Pydantic validation and automated VirusTotal malware scanning before forwarding uploads ([API Docs](https://fastapi-vt-mail-production.up.railway.app/docs)).
-
-### Information Security & Application Hacking Labs · *Linux (Ubuntu), OWASP Top 10, Threat Modeling*
-- Practical defensive security audits, access-control reviews, and controlled OWASP Top 10 exploitation write-ups ([InfoSec Labs](https://github.com/A2p3kt/information-security) · [App Hacking Labs](https://github.com/A2p3kt/application-hacking)).
+### [Secure File Submission API](https://github.com/A2p3kt/fastapi-vt-mail) · *Python, FastAPI, Docker*
+- Upload service for a construction company's quote form that virus-scans every file before emailing it to staff.
 
 ## Education
 
-### Haaga-Helia University of Applied Sciences — Helsinki · Jan 2025 – Jul 2027 (Expected)
-- **BBA in Business Information Technology** — Cloud Services & ICT Infrastructure (accelerated 2.5-year track).
+### Haaga-Helia University of Applied Sciences — Helsinki · Jan 2025 – Dec 2027 (Expected)
+- **BBA in Business Information Technology** — major in ICT Infrastructure and Cloud Services, minor focus in software development.
 - **Coursework:** Cloud Services (AWS), Spring Boot Backend Development, Linux & Windows Server Administration, Information Security, Application Hacking, Cisco Networks, React.
 
 ## Certifications

@@ -15,9 +15,9 @@ export function FeaturedProjectsSection({ projects, loading, error, onSelectProj
     >
       <div className="featured-projects-header">
         <div>
-          <h2 id="featured-projects-title">Selected Projects</h2>
+          <h2 id="featured-projects-title">What I&apos;ve Built</h2>
           <p className="featured-projects-subtitle">
-            Four builds tracing the stack from serverless data ingestion to backend APIs and security.
+            Where those skills get used. JobApp is what I’m building now; the other two are finished and running.
           </p>
         </div>
 

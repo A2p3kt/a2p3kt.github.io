@@ -1,49 +1,64 @@
 [
   {
-    "id": "data",
-    "step": "01",
-    "title": "Data Engineering & ETL Pipelines",
-    "summary": "Moving, normalizing, and structuring external data reliably without brittle manual scripts.",
-    "capabilities": [
-      "Serverless producer-consumer ETL pipelines using AWS Lambda, DynamoDB (GSI, TTL cleanup), and API Gateway",
-      "Ingesting, mapping, and running real-time calculations on US Dept. of Education financial aid APIs",
-      "Relational and NoSQL data modeling across PostgreSQL, SQLite, DynamoDB, and MongoDB Atlas",
-      "Event-driven API and webhook workflow automation with self-hosted n8n"
-    ],
-    "proofProjects": [
-      { "id": "helsinki-event-aggregator", "label": "Helsinki Event Aggregator" }
+    "id": "languages",
+    "title": "Programming Languages",
+    "items": [
+      "Java",
+      "Python",
+      "SQL",
+      "JavaScript",
+      "TypeScript"
     ]
   },
   {
-    "id": "backend",
-    "step": "02",
-    "title": "Backend Engineering & APIs",
-    "summary": "Designing the application layer, relational models, and APIs where business logic lives.",
-    "capabilities": [
-      "Building RESTful backend services and relational schemas in Python (Django, FastAPI) and Java (Spring Boot)",
-      "Request validation with Pydantic, interactive OpenAPI/Swagger docs, and unit testing with pytest",
-      "Asynchronous background processing and third-party API integrations (VirusTotal, Resend, government APIs)",
-      "Connecting LLMs and conversational voice agents (ElevenLabs) into backend workflows"
-    ],
-    "proofProjects": [
-      { "id": "social-network-django", "label": "Dynamic Social Network" },
-      { "id": "secure-file-api", "label": "Secure File Submission API" }
+    "id": "frameworks",
+    "title": "Frameworks & Libraries",
+    "items": [
+      "Spring Boot",
+      "FastAPI",
+      "Django",
+      "React"
     ]
   },
   {
-    "id": "cloud-security",
-    "step": "03",
-    "title": "Cloud Infrastructure & Security",
-    "summary": "Hosting, automating, and hardening the stack with security considered from the start.",
-    "capabilities": [
-      "Provisioning, securing, and maintaining Linux VMs on AWS and Oracle Cloud (SSH, firewalls, systemd, cron)",
-      "Containerizing services with Docker and automating deployments via GitHub Actions CI/CD",
-      "OWASP Top 10 threat modeling, vulnerability analysis, and hands-on offensive/defensive lab practice",
-      "Networking fundamentals (TCP/IP, DNS, SSL/TLS, VPNs) and least-privilege IAM"
-    ],
-    "proofProjects": [
-      { "id": "secure-file-api", "label": "Secure File Submission API" },
-      { "id": "security-hacking-labs", "label": "InfoSec & App Hacking Labs" }
+    "id": "cloud",
+    "title": "Cloud & Databases",
+    "items": [
+      "AWS (Lambda, DynamoDB, EC2, S3, IAM)",
+      "Oracle Cloud (OCI)",
+      "CSC Rahti",
+      "PostgreSQL",
+      "MongoDB"
+    ]
+  },
+  {
+    "id": "automation",
+    "title": "Automation & AI",
+    "items": [
+      "n8n",
+      "Agentic workflows (LLM agents with tools)",
+      "Gemini API",
+      "ElevenLabs",
+      "Webhooks"
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "DevOps & Tools",
+    "items": [
+      "Docker",
+      "GitHub Actions",
+      "Linux (Ubuntu)",
+      "Git",
+      "GitHub"
+    ]
+  },
+  {
+    "id": "spoken",
+    "title": "Spoken Languages",
+    "items": [
+      "English (fluent)",
+      "Finnish (elementary)"
     ]
   }
 ]

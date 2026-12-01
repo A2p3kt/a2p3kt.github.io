@@ -191,10 +191,16 @@
   margin-bottom: var(--space-2);
 }
 
-.modal-section p {
+.modal-section p,
+.modal-section ul {
   font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.7;
+}
+
+.modal-section ul {
+  margin: 0;
+  padding-left: var(--space-5);
 }
 
 .modal-footer {
@@ -261,4 +267,36 @@
   .modal-title {
     font-size: var(--text-xl);
   }
+}
+
+
+/* Screenshot gallery: horizontal scroll with snap */
+.modal-gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.modal-shot {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.modal-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+}
+
+.modal-shot figcaption {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
 }

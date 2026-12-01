@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import './Hero.css';
 
 const PIPELINE_STEPS = [
-  { step: '01', label: 'Data In (ETL)' },
-  { step: '02', label: 'Backend Services' },
-  { step: '03', label: 'Cloud & Security' },
+  { step: '01', label: 'Data layer' },
+  { step: '02', label: 'Services & APIs' },
+  { step: '03', label: 'Cloud & deploy' },
 ];
 
 export function Hero() {
@@ -71,13 +71,18 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="hero-role">Backend &amp; Data Engineer | Cloud &amp; Security-Minded</p>
+        <p className="hero-role">Backend &amp; Cloud Engineering Student · Java · Python · AWS</p>
 
-        <p className="hero-sub">
-          I build the pipelines that move data, the backend services that process it, and the cloud infrastructure that keeps it running securely. Working with Python (Django, FastAPI) and Java (Spring Boot), I focus on reliable APIs, automated ETL workflows on AWS, and security-first systems.
+        <p className="hero-status mono">
+          <span className="hero-status-dot" aria-hidden="true"></span>
+          Open to Summer 2027 backend &amp; cloud internships
         </p>
 
-        <a href="#pillars" className="pipeline-strip" aria-label="Jump to core engineering pillars">
+        <p className="hero-sub">
+          I&apos;m a Business IT student at Haaga-Helia in Helsinki, majoring in ICT infrastructure and cloud services with a minor focus in software development. I build services in Java and Python, and I deploy and run them on AWS, Oracle Cloud and Linux, because to me those are two halves of the same job. Most of what I know, I learned by building the projects below.
+        </p>
+
+        <a href="#featured-projects" className="pipeline-strip" aria-label="Jump to projects">
           {PIPELINE_STEPS.map((item, idx) => (
             <span key={item.step} className="pipeline-strip-item">
               <span className="pipeline-step-num mono">{item.step}</span>
@@ -123,7 +128,7 @@ export function Hero() {
 
           <div className="hero-cta-row">
             <a href="#featured-projects" className="hero-projects-link">
-              See selected projects ↓
+              See my work ↓
             </a>
             <Link to="/projects" className="hero-secondary-link">
               All projects →
