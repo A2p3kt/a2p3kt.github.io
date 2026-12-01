@@ -51,7 +51,7 @@
   border: var(--border-width) solid var(--border);
   border-radius: var(--card-radius);
   padding: var(--space-5);
-  max-width: 520px;
+  max-width: 820px;
   margin-bottom: var(--space-7);
   opacity: 0;
   transform: translateY(28px);

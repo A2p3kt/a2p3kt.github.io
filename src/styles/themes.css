@@ -20,6 +20,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.45 0.12 70);
+  --status-bg: oklch(0.95 0.05 85);
+  --status-border: oklch(0.72 0.12 75);
 }
 [data-theme="dark"] {
   --body-font: 'DM Sans', sans-serif;
@@ -41,6 +44,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.86 0.12 85);
+  --status-bg: oklch(0.3 0.05 80);
+  --status-border: oklch(0.55 0.1 80);
 }
 [data-theme="retro"] {
   --body-font: 'DM Sans', sans-serif;
@@ -62,6 +68,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.42 0.11 55);
+  --status-bg: oklch(0.9 0.08 80);
+  --status-border: oklch(0.6 0.1 60);
 }
 [data-theme="cyberpunk"] {
   --body-font: 'DM Sans', sans-serif;
@@ -83,6 +92,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.75 0.25 350);
+  --status-bg: oklch(0.22 0.08 350);
+  --status-border: oklch(0.7 0.25 350);
 }
 [data-theme="glass"] {
   --body-font: 'DM Sans', sans-serif;
@@ -96,7 +108,7 @@
   --text-secondary: oklch(0.4 0.04 235);
   --accent: oklch(0.44 0.12 220);
   --accent-hover: oklch(0.35 0.1 220);
-  --accent-soft: oklch(1 0 0 / 45%);
+  --accent-soft: oklch(0.96 0.03 220 / 75%);
   --heading-font: 'DM Sans', sans-serif;
   --card-radius: 16px;
   --surface-glass: var(--surface);
@@ -104,6 +116,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.4 0.1 60);
+  --status-bg: oklch(0.97 0.05 85 / 70%);
+  --status-border: oklch(0.75 0.1 75 / 80%);
 }
 [data-theme="brutalism"] {
   --body-font: 'DM Sans', sans-serif;
@@ -125,6 +140,9 @@
   --nav-bg: color-mix(in oklch, var(--surface) 88%, transparent);
   --card-shadow: 0 2px 8px color-mix(in oklch, var(--text-primary) 5%, transparent);
   --card-shadow-hover: 0 10px 28px color-mix(in oklch, var(--accent) 14%, transparent);
+  --status-fg: oklch(0.15 0 0);
+  --status-bg: oklch(0.85 0.17 60);
+  --status-border: oklch(0.15 0 0);
 }
 
 :root {
@@ -153,11 +171,20 @@
 [data-theme="glass"] h2 { font-weight: 600; }
 [data-theme="dark"] .cert-card,
 [data-theme="dark"] .timeline-card { border-top-color: var(--accent); }
+[data-theme="light"] body,
+[data-theme="dark"] body {
+  background-image: radial-gradient(ellipse 70% 40% at 50% -8%, color-mix(in oklch, var(--accent) 9%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+}
+[data-theme="dark"] .hero-photo { box-shadow: 0 0 0 1px var(--border), 0 18px 50px color-mix(in oklch, var(--accent) 14%, transparent); }
 
-/* Layered panes of color remain visible through the frosted surfaces. */
+/* Soft colour fields drift behind the frosted surfaces. */
 [data-theme="glass"] body {
-  background: linear-gradient(125deg, transparent 28%, var(--glass-ice) 28%, var(--glass-ice) 46%, transparent 46%),
-              linear-gradient(35deg, var(--glass-sky), var(--glass-teal) 48%, var(--glass-blue));
+  background:
+    radial-gradient(ellipse 60% 50% at 12% 8%, var(--glass-ice) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 88% 22%, color-mix(in oklch, var(--glass-blue) 85%, white) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 30% 85%, color-mix(in oklch, var(--glass-teal) 80%, white) 0%, transparent 70%),
+    linear-gradient(160deg, var(--glass-sky), var(--glass-teal) 55%, var(--glass-blue));
   background-attachment: fixed;
 }
 [data-theme="glass"] {
@@ -165,7 +192,7 @@
   --card-shadow: inset 0 1px 0 var(--effect-paper), 0 12px 32px color-mix(in oklch, var(--accent) 12%, transparent);
   --card-shadow-hover: inset 0 1px 0 var(--effect-paper), 0 20px 40px color-mix(in oklch, var(--accent) 22%, transparent);
 }
-[data-theme="glass"] :is(.cert-card, .project-card, .timeline-card, .quote-box, .modal-panel, .resume-modal-panel, .cert-modal-panel, .hero-social-link, .theme-switcher-btn, .theme-dropdown, .pipeline-strip, .home-cta, .nav-resume-btn, .filter-pill) {
+[data-theme="glass"] :is(.cert-card, .project-card, .timeline-card, .skills-table, .modal-panel, .resume-modal-panel, .cert-modal-panel, .hero-social-link, .theme-switcher-btn, .theme-dropdown, .pipeline-strip, .nav-resume-btn, .filter-pill) {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   box-shadow: var(--card-shadow);
@@ -202,7 +229,7 @@
   padding-bottom: var(--space-3);
 }
 [data-theme="cyberpunk"] h2::before { content: '// '; color: var(--cyberpunk-pink); }
-[data-theme="cyberpunk"] :is(.cert-card, .project-card, .timeline-card, .quote-box, .home-cta) {
+[data-theme="cyberpunk"] :is(.cert-card, .project-card, .timeline-card) {
   border-left: 3px solid var(--accent);
   border-top-color: var(--cyberpunk-pink);
   border-radius: 0;
@@ -222,7 +249,7 @@
 [data-theme="retro"] body {
   background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, color-mix(in oklch, var(--border) 20%, transparent) 31px, color-mix(in oklch, var(--border) 20%, transparent) 32px);
 }
-[data-theme="retro"] :is(.cert-card, .timeline-card, .project-card, .home-cta) {
+[data-theme="retro"] :is(.cert-card, .timeline-card, .project-card) {
   border-style: dashed;
   box-shadow: 3px 3px 0 var(--surface-alt);
 }
@@ -234,9 +261,37 @@
   --card-shadow-hover: 8px 8px 0 var(--effect-ink);
 }
 [data-theme="brutalism"] :is(h1, h2, h3) { font-weight: 800; }
-[data-theme="brutalism"] :is(.cert-card, .project-card, .timeline-card, .quote-box, .home-cta, .pipeline-strip, .resume-modal-panel, .cert-modal-panel) { box-shadow: var(--card-shadow); }
+[data-theme="brutalism"] :is(.cert-card, .project-card, .timeline-card, .pipeline-strip, .resume-modal-panel, .cert-modal-panel) { box-shadow: var(--card-shadow); }
 [data-theme="brutalism"] :is(.cert-card, .project-card, .timeline-card):hover { transform: translate(-2px, -2px); box-shadow: var(--card-shadow-hover); }
 [data-theme="brutalism"] nav#site-nav { background: var(--bg); border-bottom: 3px solid var(--border); }
+
+/* Newer sections: skills list, story path, closing note */
+[data-theme="glass"] .skills-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 0 var(--space-5);
+}
+[data-theme="glass"] .skills-row:last-child { border-bottom: none; }
+[data-theme="cyberpunk"] .skills-row dt { color: var(--accent); font-family: var(--mono-font); font-weight: 500; font-size: var(--text-sm); }
+[data-theme="cyberpunk"] .direction-step::before { border-radius: 0; transform: rotate(45deg); }
+[data-theme="cyberpunk"] .closing-note p { font-family: var(--mono-font); color: var(--accent); }
+[data-theme="retro"] .skills-table { border-top-style: dashed; }
+[data-theme="retro"] .skills-row { border-bottom-style: dashed; }
+[data-theme="retro"] .skills-row dt { font-family: var(--heading-font); font-weight: 400; text-transform: uppercase; font-size: var(--text-sm); }
+[data-theme="brutalism"] .skills-table { border-top: 3px solid var(--border); }
+[data-theme="brutalism"] .skills-row { border-bottom: 2px solid var(--border); }
+[data-theme="brutalism"] .skills-row dt { text-transform: uppercase; font-weight: 800; font-size: var(--text-sm); letter-spacing: 0.02em; }
+[data-theme="brutalism"] .direction-step.is-current::before { background: var(--accent); box-shadow: 3px 3px 0 var(--effect-ink); }
+
+/* Selected text follows the theme */
+::selection { background: color-mix(in oklch, var(--accent) 28%, transparent); color: var(--text-primary); }
+[data-theme="cyberpunk"] ::selection { background: var(--cyberpunk-pink); color: var(--bg); }
+[data-theme="brutalism"] ::selection { background: var(--effect-ink); color: oklch(0.95 0.13 100); }
+
+/* Theme switch cross-fade (browsers with View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 280ms; }
 
 @media (max-width: 640px) {
   [data-theme="light"] .hero h1,

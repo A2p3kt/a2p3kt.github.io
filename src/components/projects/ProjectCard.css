@@ -249,16 +249,11 @@
   display: inline-flex;
   align-items: center;
   font-size: var(--text-xs);
-  color: oklch(0.45 0.12 70);
-  background: oklch(0.95 0.05 85);
-  border: 1px dashed oklch(0.7 0.12 75);
+  color: var(--status-fg);
+  background: var(--status-bg);
+  border: 1px dashed var(--status-border);
   border-radius: 999px;
   padding: 2px 10px;
-}
-
-[data-theme="dark"] .project-status-pill {
-  color: oklch(0.85 0.12 85);
-  background: oklch(0.3 0.05 80);
 }
 
 .modal-body .project-status-pill {
