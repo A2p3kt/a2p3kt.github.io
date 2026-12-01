@@ -197,6 +197,20 @@
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   box-shadow: var(--card-shadow);
 }
+/* Popups: a near-solid frosted panel over a light blue tint, so text stays readable. */
+[data-theme="glass"] :is(.modal-overlay, .resume-modal-overlay, .cert-modal-overlay) {
+  background: oklch(0.4 0.06 230 / 38%);
+}
+[data-theme="glass"] :is(.modal-panel, .resume-modal-panel, .cert-modal-panel) {
+  --surface: oklch(0.985 0.012 215 / 94%);
+  --surface-alt: oklch(0.94 0.025 220);
+  --accent-soft: oklch(0.93 0.035 220);
+  --border: oklch(0.86 0.03 220);
+  --text-secondary: oklch(0.36 0.04 235);
+  background: var(--surface);
+  border-color: oklch(1 0 0 / 90%);
+  box-shadow: 0 24px 60px oklch(0.3 0.06 230 / 25%);
+}
 [data-theme="glass"] nav#site-nav {
   background: var(--surface);
   -webkit-backdrop-filter: blur(var(--glass-blur));
