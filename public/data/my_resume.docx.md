@@ -45,6 +45,7 @@ Business IT student at Haaga-Helia UAS in Helsinki (graduating Dec 2027), majori
 
 ## Certifications
 
+- **[AWS Certified Cloud Practitioner (CLF-C02)](https://www.credly.com/badges/ec99c44c-f469-4a26-a51c-e5c142f53edb)** — Amazon Web Services Training and Certification (Dec 2026 – Dec 2029): Cloud concepts, core AWS services, IAM/security & compliance, and cloud billing and pricing models.
 - **[CCNA: Introduction to Networks](https://toluwalase.dev/data/certificates/CCNA-_Introduction_to_Networks_certificate_toluwaayo909-gmail-com_cec5b4d3-a90a-4522-ad4b-450be0d9c48e.pdf)** — Cisco Networking Academy via Haaga-Helia UAS (Sep 2026): IPv4/IPv6 subnetting, Ethernet switching, IP routing/services, and network security fundamentals.
 - **Harvard CS50 Suite (via edX):** [CS50x](https://cs50.harvard.edu/certificates/4b257d26-8e7e-4896-936e-400f33762bd4.png?size=letter) (C, Python, SQL, algorithms), [CS50P](https://cs50.harvard.edu/certificates/b903c652-9144-48df-930e-bb8c6cfcd100.png?size=letter) (Python, pytest), [CS50AI](https://cs50.harvard.edu/certificates/0e06717a-5ef8-4dca-a23c-9a1be4689949.png?size=letter) (search, intro ML).
 

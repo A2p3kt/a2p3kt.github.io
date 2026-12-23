@@ -1,5 +1,27 @@
 [
   {
+    "title": "AWS Certified Cloud Practitioner (CLF-C02)",
+    "issuer": "Amazon Web Services Training and Certification",
+    "issued": "Dec 2026",
+    "expires": "Dec 2029",
+    "credentialId": "ec99c44c-f469-4a26-a51c-e5c142f53edb",
+    "verifyUrl": "https://www.credly.com/badges/ec99c44c-f469-4a26-a51c-e5c142f53edb",
+    "description": "Foundational AWS certification validating cloud fluency across AWS cloud concepts, core services, security and compliance, and billing and pricing models.",
+    "skillsLearned": [
+      "AWS Cloud concepts, value proposition, and Well-Architected fundamentals",
+      "Core AWS services across compute, networking, storage, and databases",
+      "AWS security, IAM, shared responsibility model, and compliance",
+      "Cloud billing, pricing models, and account management"
+    ],
+    "credentials": [
+      {
+        "label": "Preview Badge",
+        "url": "https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png",
+        "type": "image"
+      }
+    ]
+  },
+  {
     "title": "CCNA: Introduction to Networks",
     "issuer": "Cisco Networking Academy (via Haaga-Helia UAS)",
     "issued": "Sep 2026",

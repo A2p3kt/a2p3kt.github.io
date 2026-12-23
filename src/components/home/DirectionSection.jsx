@@ -11,7 +11,7 @@ const PATH = [
   },
   {
     stage: 'Into the cloud',
-    text: 'A serverless AWS pipeline for Helsinki events, a malware-scanning upload API for a client, and Linux, networking and security courses at Haaga-Helia.',
+    text: 'A serverless AWS pipeline for Helsinki events, a malware-scanning upload API for a client, Linux, networking and security courses at Haaga-Helia, and earning AWS Certified Cloud Practitioner (CLF-C02).',
   },
   {
     stage: 'Now',
@@ -20,7 +20,7 @@ const PATH = [
   },
   {
     stage: 'Next',
-    text: 'A cloud certification, the next features in JobApp, and more of my own projects. Graduating December 2027.',
+    text: 'The next features in JobApp and more of my own projects. Graduating December 2027.',
     next: true,
   },
 ];

@@ -84,6 +84,7 @@
   border-radius: 999px;
   padding: 5px 12px;
   cursor: pointer;
+  text-decoration: none;
   transition: border-color var(--duration-fast) var(--ease),
               background-color var(--duration-fast) var(--ease),
               color var(--duration-fast) var(--ease),

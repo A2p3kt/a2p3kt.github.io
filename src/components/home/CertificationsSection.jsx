@@ -35,7 +35,9 @@ export function CertificationsSection() {
           id="certifications-list"
         >
           {certifications.map((cert, index) => {
-            const issuerLine = [cert.issuer, cert.issued].filter(Boolean).join(' · ');
+            const dateRange =
+              cert.issued && cert.expires ? `${cert.issued} – ${cert.expires}` : cert.issued;
+            const issuerLine = [cert.issuer, dateRange].filter(Boolean).join(' · ');
 
             return (
               <article key={cert.credentialId || cert.title || index} className="cert-card">
@@ -58,6 +60,17 @@ export function CertificationsSection() {
                         <span>{cred.label}</span>
                       </button>
                     ))}
+                    {cert.verifyUrl && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-preview-btn"
+                      >
+                        <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>Verify on Credly</span>
+                      </a>
+                    )}
                     {cert.credentialId && (
                       <span className="cert-id mono" title={cert.credentialId}>
                         ID {cert.credentialId.slice(0, 8)}

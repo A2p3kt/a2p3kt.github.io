@@ -87,7 +87,9 @@ export function CertificateModal({ cert, initialIndex = 0, onClose }) {
 
   if (!cert || !activeCred) return null;
 
-  const issuerLine = [cert.issuer, cert.issued].filter(Boolean).join(' · ');
+  const dateRange =
+    cert.issued && cert.expires ? `${cert.issued} – ${cert.expires}` : cert.issued;
+  const issuerLine = [cert.issuer, dateRange].filter(Boolean).join(' · ');
 
   return createPortal(
     <div
@@ -119,6 +121,18 @@ export function CertificateModal({ cert, initialIndex = 0, onClose }) {
               <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               <span>Open in new tab</span>
             </a>
+
+            {cert.verifyUrl && (
+              <a
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cert-modal-btn cert-modal-btn--primary"
+              >
+                <i className="fa-solid fa-certificate" aria-hidden="true"></i>
+                <span>Verify on Credly</span>
+              </a>
+            )}
 
             {(isPdf || activeCred.downloadName) && (
               <a
